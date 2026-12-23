@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>密码安全检测器</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+    text-align: center;
+    padding: 50px 15px;
+}
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+}
+input, button {
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 10px 0;
+    width: 100%;
+}
+button {
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>密码安全检测器</h2>
+
+<input id="password" type="password"
+placeholder="请输入测试密码">
+
+<button onclick="checkPassword()">开始检测</button>
+
+<h3 id="result"></h3>
+<p id="score"></p>
+</div>
+
+<script>
+function checkPassword() {
+    let password =
+    document.getElementById("password").value;
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[^a-zA-Z0-9]/.test(password)) score++;
+
+    let level = "";
+
+    if (score <= 2) {
+        level = "弱";
+    } else if (score <= 4) {
+        level = "中";
+    } else {
+        level = "较强";
+    }
+
+    document.getElementById("result").innerText =
+    "安全等级：" + level;
+
+    document.getElementById("score").innerText =
+    "检测得分：" + score + "/5";
+}
+</script>
+
+</body>
+</html>
