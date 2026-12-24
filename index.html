@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>密码安全检测器</title>
+
 <style>
 body {
     font-family: Arial, sans-serif;
@@ -12,6 +13,7 @@ body {
     text-align: center;
     padding: 50px 15px;
 }
+
 .container {
     background: white;
     padding: 30px;
@@ -19,23 +21,37 @@ body {
     max-width: 400px;
     margin: auto;
 }
+
 input, button {
     box-sizing: border-box;
     padding: 12px;
     margin: 10px 0;
     width: 100%;
 }
+
 button {
     background: black;
     color: white;
     border: none;
     cursor: pointer;
+    border-radius: 5px;
+}
+
+/* B站按钮 */
+.bilibili {
+    background: #00aeec;
+}
+
+.bilibili:hover {
+    background: #008fca;
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
+
 <h2>密码安全检测器</h2>
 
 <input id="password" type="password"
@@ -43,12 +59,20 @@ placeholder="请输入测试密码">
 
 <button onclick="checkPassword()">开始检测</button>
 
+<!-- 我的B站按钮 -->
+<button class="bilibili"
+onclick="window.open('https://space.bilibili.com/3546975746132070?spm_id_from=333.337.0.0', '_blank')">
+我的B站
+</button>
+
 <h3 id="result"></h3>
 <p id="score"></p>
+
 </div>
 
 <script>
 function checkPassword() {
+
     let password =
     document.getElementById("password").value;
 
